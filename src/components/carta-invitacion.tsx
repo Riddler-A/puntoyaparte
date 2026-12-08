@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { aceptarInvitacion, type EstadoFormulario } from "@/app/acciones";
 import logo from "@/assets/marca/logo-punto-y-aparte.png";
-import { contacto, edicion, enlaceCalendario } from "@/lib/evento";
+import { contacto, edicion } from "@/lib/evento";
 import type { Invitado } from "@/lib/invitados";
 import { evento } from "@/lib/medicion";
 
@@ -306,9 +306,6 @@ function Confirmacion({ nombre, email }: { nombre: string; email: string }) {
         Tu invitación va en camino a <strong className="break-all text-papel">{email}</strong>. Te avisaremos antes que a
         nadie cuando abra la preventa.
       </p>
-      <a href={enlaceCalendario} target="_blank" rel="noreferrer" className="boton-primario mt-8">
-        Agregar a mi calendario
-      </a>
     </section>
   );
 }

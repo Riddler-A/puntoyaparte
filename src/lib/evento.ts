@@ -12,9 +12,10 @@ export const edicion = {
   anio: "2027",
   ciudad: "Guadalajara",
   sede: "Sede por anunciar",
-  inicio: "2027-02-17T19:00:00-06:00",
-  fechasLargas: "17 de febrero de 2027",
-  fechasCortas: "17 feb 2027",
+  // Sin fecha por ahora: se anunciará cuando esté confirmada. No mostrar fechas ni cuenta regresiva hasta entonces.
+  inicio: null,
+  fechasLargas: "Fecha por anunciar",
+  fechasCortas: "Fecha por anunciar",
 };
 
 // Evento: 17 de febrero, 7:00 a 10:00 pm, hora de Guadalajara (sin horario de verano).
@@ -107,7 +108,7 @@ export const ponentes: Ponente[] = [
 export const agenda = [
   {
     dia: "Evento",
-    fecha: "17 de febrero, 7 a 10 pm",
+    fecha: "Fecha por anunciar",
     nombre: "Voces",
     descripcion: "Conferencias",
     bloques: [
@@ -119,7 +120,7 @@ export const agenda = [
   },
   {
     dia: "Cata de café",
-    fecha: "23 de febrero, 9 a 11 am",
+    fecha: "Fecha por anunciar",
     nombre: "Cata de café",
     descripcion: "Por invitación",
     bloques: [
@@ -368,7 +369,7 @@ export const lecturaPrevia = {
   eyebrow: "Antes de llegar",
   titulo: "Lee la premisa del evento.",
   texto:
-    "Capitalismo consciente es la base de las ideas que se conversan en Punto y Aparte. Si quieres llegar preparado, cómpralo y léelo antes del 17 de febrero.",
+    "Capitalismo consciente es la base de las ideas que se conversan en Punto y Aparte. Si quieres llegar preparado, cómpralo y léelo antes del evento.",
   libro: "Capitalismo consciente: libera el espíritu heroico de los negocios",
   autores: "John Mackey y Raj Sisodia",
   enlace: "https://meli.la/2WVczQP",

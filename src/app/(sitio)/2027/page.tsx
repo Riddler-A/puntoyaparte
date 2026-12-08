@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CuentaRegresiva } from "@/components/cuenta-regresiva";
 import { TituloSeccion, Pilares, Punto, Voces } from "@/components/secciones";
 import {
   agenda,
@@ -48,7 +47,7 @@ const preguntasFrecuentes = [
   {
     pregunta: "¿Qué es la cata de café?",
     respuesta:
-      "Es un encuentro el 23 de febrero, de 9 a 11 am, para cerca de 30 participantes con boleto y nuestros aliados oficiales: café de origen, conversaciones uno a uno y sin teléfonos. Es por invitación, que llega por correo.",
+      "Es un encuentro para cerca de 30 participantes con boleto y nuestros aliados oficiales: café de origen, conversaciones uno a uno y sin teléfonos. Es por invitación, que llega por correo.",
   },
   {
     pregunta: "¿Puedo ir con mi equipo directivo?",
@@ -84,7 +83,6 @@ export default function Edicion2027() {
               <p className="text-sm text-gris">Fechas</p>
               <p className="font-display text-2xl font-bold">{edicion.fechasLargas}</p>
             </div>
-            <CuentaRegresiva fecha={edicion.inicio} />
           </div>
         </div>
       </section>

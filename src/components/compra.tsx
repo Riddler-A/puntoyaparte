@@ -7,7 +7,6 @@ import {
   boletos,
   contacto,
   edicion,
-  enlaceCalendario,
   donativo,
   maximoPorCompra,
   mesesSinIntereses,
@@ -465,7 +464,7 @@ function SeleccionBoletos({
       </div>
 
       <p className="mt-6 text-sm text-gris">
-        La cata de café (23 de febrero, 9 a 11 am) es por invitación: la extendemos a cerca de 30 participantes con boleto.
+        La cata de café es por invitación: la extendemos a cerca de 30 participantes con boleto.
       </p>
     </section>
   );
@@ -765,7 +764,7 @@ function Confirmacion({ folio, cantidades, datos }: { folio: string; cantidades:
       <div className="rounded-3xl bg-tinta p-8 text-papel sm:p-12">
         <span aria-hidden className="block size-14 rounded-full bg-punto" />
         <h2 className="mt-6 font-display text-4xl font-bold">
-          ¡Nos vemos en febrero, {datos.nombre}
+          ¡Nos vemos pronto, {datos.nombre}
           <span className="text-punto">!</span>
         </h2>
         <p className="mt-3 max-w-xl text-papel/70">
@@ -779,9 +778,6 @@ function Confirmacion({ folio, cantidades, datos }: { folio: string; cantidades:
           Folio <span className="font-semibold text-papel tabular-nums">{folio}</span>
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={enlaceCalendario} target="_blank" rel="noreferrer" className="boton-primario">
-            Agregar a mi calendario
-          </a>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(
               `Voy a Punto y Aparte ${edicion.anio} (${edicion.fechasLargas}, ${edicion.ciudad}). ¿Te animas? ${sitioUrl}/2027`,

@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { edicion, enlaceCalendario, sitioUrl } from "@/lib/evento";
+import { edicion, sitioUrl } from "@/lib/evento";
 
 // Correo saliente. La cuenta SMTP está en el servidor (.env.local), nunca en el código.
 // Variables: SMTP_HOST, SMTP_PORT (587 o 465), SMTP_USER, SMTP_PASS,
@@ -73,7 +73,6 @@ export function correoInvitado(nombre: string, invitaPor: string, para: string):
       "",
       "Te avisaremos antes que a nadie cuando abra la preventa, y te escribiremos sobre lo que preparemos hasta el día del evento.",
       "",
-      `Agrega el evento a tu calendario: ${enlaceCalendario}`,
       "",
       "Punto y Aparte",
       sitioUrl,
@@ -84,7 +83,6 @@ export function correoInvitado(nombre: string, invitaPor: string, para: string):
       `<p>${escapar(invitaPor)} te invita a Punto y Aparte ${edicion.anio}: ${escapar(edicion.fechasLargas)}, ${escapar(edicion.ciudad)}.</p>`,
       `<p>Punto y Aparte reúne a dueños y directivos para conversar sobre empresas que prosperan y también dejan algo valioso a su paso.</p>`,
       `<p>Te avisaremos antes que a nadie cuando abra la preventa, y te escribiremos sobre lo que preparemos hasta el día del evento.</p>`,
-      `<p>Agrega el evento a tu calendario: <a href="${enlaceCalendario}" style="color:#f94441">Guardar en mi calendario</a></p>`,
       `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:32px;border-top:1px solid #e9e1d6;padding-top:16px"><tr>`,
       `<td style="padding-right:16px;vertical-align:middle"><a href="${sitioUrl}"><img src="${sitioUrl}/marca/logo-correo.png" width="120" height="120" alt="Punto y Aparte" style="display:block;border:0"></a></td>`,
       `<td style="vertical-align:middle;font-size:14px;color:#5a5552">`,
