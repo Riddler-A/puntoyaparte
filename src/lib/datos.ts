@@ -57,6 +57,34 @@ const esquema = `
     UNIQUE (edicion, email)
   );
 
+  CREATE TABLE IF NOT EXISTS imanes (
+    id INTEGER PRIMARY KEY,
+    creado_en TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    edicion TEXT NOT NULL,
+    herramienta TEXT NOT NULL,
+    nombre TEXT NOT NULL,
+    email TEXT NOT NULL,
+    telefono TEXT NOT NULL,
+    pregunta_extra TEXT NOT NULL,
+    whatsapp_ok TEXT NOT NULL,
+    titular TEXT NOT NULL,
+    datos TEXT NOT NULL,
+    resultado TEXT NOT NULL,
+    UNIQUE (edicion, email, herramienta)
+  );
+
+  CREATE TABLE IF NOT EXISTS fila_webinar (
+    id INTEGER PRIMARY KEY,
+    creado_en TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    lugar INTEGER NOT NULL UNIQUE,
+    sesion TEXT NOT NULL,
+    nombre TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    telefono TEXT NOT NULL,
+    giro TEXT NOT NULL,
+    whatsapp_ok TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS sesiones (token_hash TEXT PRIMARY KEY, expira INTEGER NOT NULL);
 `;
@@ -86,6 +114,26 @@ export const tablas = {
       "pilar_interes",
       "como_se_entero",
       "motivo",
+      "edicion",
+    ],
+  },
+  fila_webinar: {
+    titulo: "Fila del webinar",
+    columnas: ["creado_en", "lugar", "sesion", "nombre", "email", "telefono", "giro", "whatsapp_ok"],
+  },
+  imanes: {
+    titulo: "Herramientas (imanes)",
+    columnas: [
+      "creado_en",
+      "herramienta",
+      "nombre",
+      "email",
+      "telefono",
+      "pregunta_extra",
+      "whatsapp_ok",
+      "titular",
+      "datos",
+      "resultado",
       "edicion",
     ],
   },

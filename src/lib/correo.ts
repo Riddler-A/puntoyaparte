@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { edicion, sitioUrl } from "@/lib/evento";
+import { webinar } from "@/lib/webinar";
 
 // Correo saliente. La cuenta SMTP está en el servidor (.env.local), nunca en el código.
 // Variables: SMTP_HOST, SMTP_PORT (587 o 465), SMTP_USER, SMTP_PASS,
@@ -93,6 +94,48 @@ export function correoInvitado(nombre: string, invitaPor: string, para: string):
       `</div>`,
     ].join(""),
   };
+}
+
+// Correo con el resultado de una herramienta (radiografía o calculadora) y la invitación a la fila del webinar.
+export function correoResultado(para: string, nombre: string, asunto: string, lineas: string[]): Mensaje {
+  const cuerpo = [
+    `Hola ${nombre},`,
+    "",
+    ...lineas,
+    "",
+    `El ${webinar.titulo.toLowerCase()} es gratis y tiene cupo limitado por sesión. Aparta tu lugar en la fila:`,
+    `${sitioUrl}/webinar`,
+    "",
+    "Punto y Aparte",
+    sitioUrl,
+  ];
+  return { para, asunto, texto: cuerpo.join("\n") };
+}
+
+// Confirmación del lugar en la fila del webinar.
+export function correoFila(para: string, nombre: string, lugar: number, sesiones: string[], beneficios: string[]): Mensaje {
+  const cuerpo = [
+    `Hola ${nombre},`,
+    "",
+    `Tienes el lugar ${lugar} en la fila del ${webinar.titulo.toLowerCase()}.`,
+    "",
+    sesiones.length > 1 ? "Puedes entrar a las dos sesiones:" : "Tu sesión:",
+    ...sesiones.map((s) => `• ${s}`),
+    "",
+    "Con tu lugar te llevas:",
+    ...beneficios.map((b) => `• ${b}`),
+    "",
+    webinar.enlace
+      ? `Enlace para entrar: ${webinar.enlace}`
+      : "La hora y el enlace para entrar te los enviaremos por correo en cuanto estén confirmados.",
+    "",
+    "Mientras tanto, puedes hacer la radiografía de tu empresa en seis minutos:",
+    `${sitioUrl}/radiografia`,
+    "",
+    "Punto y Aparte",
+    sitioUrl,
+  ];
+  return { para, asunto: `Tu lugar ${lugar} en la fila del webinar`, texto: cuerpo.join("\n") };
 }
 
 // Aviso interno: a quién llega cada respuesta nueva.
