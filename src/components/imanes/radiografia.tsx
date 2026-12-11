@@ -187,7 +187,9 @@ export function AvisoFila() {
       <div>
         <p className="font-display text-xl font-semibold">El webinar es gratis y tiene cupo por sesión.</p>
         <p className="mt-1 text-sm text-gris">
-          {webinar.sesiones.map((s) => s.corta).join(" o ")} · fechas tentativas. Mientras antes entres a la fila, más te llevas.
+          {webinar.sesiones.map((s) => `${s.corta}${s.hora ? `, ${s.hora}` : ""}`).join(" o ")}
+          {webinar.sesiones.some((s) => s.tentativa) ? " · fechas tentativas" : ""}. Mientras antes entres a la fila, más te
+          llevas.
         </p>
       </div>
       <Link href="/webinar#fila" className="boton-primario shrink-0">

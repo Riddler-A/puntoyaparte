@@ -17,10 +17,10 @@ export const webinar = {
   // Fecha y enlace generales; mientras sean null, el sitio dice "por anunciar".
   fecha: null as string | null,
   enlace: null as string | null,
-  // Dos sesiones con el mismo contenido. Fechas tentativas; la hora aún por confirmar.
+  // Dos sesiones con el mismo contenido, en hora de Guadalajara.
   sesiones: [
-    { id: "enero-12", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: null, tentativa: true },
-    { id: "enero-21", etiqueta: "Jueves 21 de enero de 2027", corta: "21 de enero", hora: null, tentativa: true },
+    { id: "enero-12", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:30 a. m.", tentativa: false },
+    { id: "enero-28", etiqueta: "Jueves 28 de enero de 2027", corta: "28 de enero", hora: "7:00 a 9:00 p. m.", tentativa: false },
   ] as Sesion[],
   // Cupo de registros por sesión. Los primeros lugares de la fila pueden entrar a las dos sesiones.
   cupoPorSesion: 100,
@@ -50,4 +50,4 @@ export const tramos = [
 export const tramoDe = (lugar: number) => tramos.find((t) => lugar >= t.desde && lugar <= t.hasta) ?? tramos[tramos.length - 1];
 
 export const textoSesion = (s: Sesion) =>
-  `${s.etiqueta}${s.hora ? `, ${s.hora}` : ""}${s.tentativa ? " (fecha tentativa)" : ""}`;
+  `${s.etiqueta}${s.hora ? `, ${s.hora} (hora de Guadalajara)` : ""}${s.tentativa ? " (fecha tentativa)" : ""}`;

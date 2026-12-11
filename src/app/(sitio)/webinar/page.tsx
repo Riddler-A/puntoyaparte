@@ -61,7 +61,7 @@ export default function PaginaWebinar() {
           <p className="mt-6 max-w-xl text-lg text-papel/70">{webinar.descripcion}</p>
           <ul className="mt-8 flex flex-wrap gap-3 text-sm">
             {webinar.sesiones.map((s) => (
-              <li key={s.id} className="rounded-full border border-papel/25 px-4 py-2">
+              <li key={s.id} className="rounded-full border border-papel/25 bg-tinta px-4 py-2">
                 {s.etiqueta}
                 <span className="text-papel/60"> · {s.hora ?? "hora por confirmar"}</span>
               </li>

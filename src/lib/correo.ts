@@ -127,7 +127,7 @@ export function correoFila(para: string, nombre: string, lugar: number, sesiones
     "",
     webinar.enlace
       ? `Enlace para entrar: ${webinar.enlace}`
-      : "La hora y el enlace para entrar te los enviaremos por correo en cuanto estén confirmados.",
+      : "El enlace para entrar te lo enviaremos por correo antes de la sesión.",
     "",
     "Mientras tanto, puedes hacer la radiografía de tu empresa en seis minutos:",
     `${sitioUrl}/radiografia`,
