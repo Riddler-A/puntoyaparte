@@ -4,11 +4,15 @@ import { Suspense } from "react";
 import { Punto, TituloSeccion } from "@/components/secciones";
 import { BarraFila, BarraFilaCargando } from "@/components/webinar/barra-fila";
 import { RegistroFila } from "@/components/webinar/registro-fila";
-import { webinar } from "@/lib/webinar";
+import { ponentePrincipal as pp, webinar } from "@/lib/webinar";
 
 export const metadata: Metadata = {
-  title: "Webinar gratis",
-  description: webinar.descripcion,
+  title: `${pp.tituloCorto}: ${pp.nombre} · Webinar gratis`,
+  description: `${pp.subtitulo}. Webinar gratuito en línea, martes 12 de enero, 9:00 a 10:30 a. m. (hora de Guadalajara). Cupo limitado.`,
+  openGraph: {
+    title: `${pp.tituloCorto}. ${pp.subtitulo}`,
+    description: "Webinar gratuito con la Dra. Patricia Lamas · Martes 12 de enero · 9:00 a. m. (GDL) · En línea · Cupo 100",
+  },
 };
 
 const herramientas = [
@@ -33,7 +37,7 @@ const preguntas = [
   },
   {
     pregunta: "¿Cómo se asignan los lugares?",
-    respuesta: `En el orden en que se registran. Cada sesión tiene cupo para ${webinar.cupoPorSesion} personas y la barra muestra el número real de lugares tomados.`,
+    respuesta: `En el orden en que se registran. El cupo es de ${webinar.cupoPorSesion} personas por sesión y la barra muestra el número real de lugares tomados.`,
   },
   {
     pregunta: "¿Qué es la charla previa?",
@@ -43,7 +47,12 @@ const preguntas = [
   {
     pregunta: "¿Y si no puedo asistir?",
     respuesta:
-      "Hay dos fechas con el mismo contenido. Además, los lugares 1 a 120 reciben la grabación por correo.",
+      "Registrarte te asegura tu lugar y el enlace en tu correo. Los lugares 1 a 120 reciben además la grabación por correo.",
+  },
+  {
+    pregunta: "¿Cómo entro a la videollamada?",
+    respuesta:
+      "Al registrarte te enviamos la confirmación por correo y, antes de la sesión, el enlace de la videollamada y un recordatorio. Revisa también tu carpeta de spam.",
   },
 ];
 
@@ -53,22 +62,22 @@ export default function PaginaWebinar() {
       <section className="relative overflow-hidden bg-tinta text-papel">
         <Punto className="-top-36 -right-40 size-64 sm:top-auto sm:-right-24 sm:-bottom-32 sm:size-[28rem]" />
         <div className="contenedor relative py-16 sm:py-24">
-          <p className="eyebrow">Webinar gratis · en línea</p>
-          <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl">
-            {webinar.encabezado}
+          <p className="eyebrow">Webinar gratuito · en línea · cupo {webinar.cupoPorSesion}</p>
+          <h1 className="mt-6 max-w-3xl font-display text-6xl leading-[0.95] font-bold tracking-tight text-balance sm:text-8xl">
+            {pp.tituloCorto.toLowerCase()}
             <span className="text-punto">.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-papel/70">{webinar.descripcion}</p>
-          <ul className="mt-8 flex flex-wrap gap-3 text-sm">
-            {webinar.sesiones.map((s) => (
-              <li key={s.id} className="rounded-full border border-papel/25 bg-tinta px-4 py-2">
-                {s.etiqueta}
-                <span className="text-papel/60"> · {s.hora ?? "hora por confirmar"}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-6 max-w-2xl text-xl text-papel/80 sm:text-2xl">{pp.subtitulo}.</p>
+          <p className="mt-6 text-papel/70">
+            Con <strong className="text-papel">{pp.nombre}</strong> · {pp.credencial}
+          </p>
+          <p className="mt-6 inline-block rounded-full border border-papel/25 px-4 py-2 text-sm">
+            Martes 12 de enero de 2027 · 9:00 a 10:30 a. m.
+            <span className="text-papel/60"> · hora de Guadalajara</span>
+          </p>
+          <br />
           <a href="#fila" className="boton-primario mt-10 px-8 py-4 text-base">
-            Entra a la fila
+            Aparta tu lugar
           </a>
         </div>
       </section>
@@ -87,20 +96,35 @@ export default function PaginaWebinar() {
 
       <section className="bg-papel py-16 sm:py-24">
         <div className="contenedor">
-          <TituloSeccion eyebrow="Qué vamos a conversar" titulo="Una conversación para pensar tu empresa a largo plazo." />
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {webinar.temas.map((t, i) => (
-              <li key={t} className="rounded-3xl bg-crema p-6">
+          <TituloSeccion eyebrow="Qué vas a llevarte" titulo="La responsabilidad social también es una decisión financiera." />
+          <p className="mt-6 max-w-2xl text-lg text-gris">{pp.descripcion}</p>
+          <ol className="mt-10 grid gap-6 md:grid-cols-2">
+            {pp.temas.map((t, i) => (
+              <li key={t.titulo} className="rounded-3xl bg-crema p-6">
                 <p className="font-display text-sm font-bold text-punto">0{i + 1}</p>
-                <p className="mt-4 text-lg">{t}</p>
+                <h3 className="mt-4 font-display text-xl font-bold">{t.titulo}</h3>
+                <p className="mt-2 text-gris">{t.texto}</p>
               </li>
             ))}
           </ol>
+          <p className="mt-8 text-sm text-gris">Duración: 90 minutos, con diagnóstico rápido y espacio para tus preguntas.</p>
         </div>
       </section>
 
       <section className="contenedor py-16 sm:py-24">
-        <TituloSeccion eyebrow="Mientras llega la fecha" titulo="Dos herramientas gratis para empezar." />
+        <div className="grid gap-10 md:grid-cols-[auto_1fr] md:items-start">
+          <span aria-hidden className="block size-24 rounded-full bg-punto" />
+          <div>
+            <p className="eyebrow">Quién la imparte</p>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{pp.nombre}</h2>
+            <p className="mt-4 max-w-2xl text-gris">{pp.bio}</p>
+            <p className="mt-6 max-w-2xl text-xl italic">“{pp.cita}”</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="contenedor py-16 sm:py-24">
+        <TituloSeccion eyebrow="Mientras llega el webinar" titulo="Dos herramientas gratis para ir calentando motores." />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {herramientas.map((h) => (
             <Link

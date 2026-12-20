@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { entrarALaFila, type EstadoFila } from "@/app/acciones-fila";
 import { evento } from "@/lib/medicion";
-import { webinar } from "@/lib/webinar";
+import { ponentePrincipal, webinar } from "@/lib/webinar";
 
 type Tarjeta = {
   campo: string;
@@ -68,7 +68,7 @@ export function RegistroFila() {
   const router = useRouter();
   const [estado, accion, enviando] = useActionState(entrarALaFila, inicial);
   const [paso, setPaso] = useState(0);
-  const [valores, setValores] = useState<Record<string, string>>({ ...estado.valores });
+  const [valores, setValores] = useState<Record<string, string>>({ sesion: ponentePrincipal.sesionId, ...estado.valores });
   const [error, setError] = useState<string | null>(null);
   const [acepta, setAcepta] = useState(false);
   const [whatsapp, setWhatsapp] = useState(false);
@@ -185,6 +185,7 @@ export function RegistroFila() {
                   />
                   <span>
                     <span className="block font-semibold">{s.etiqueta}</span>
+                    {s.ponente && <span className="block text-sm text-gris">Con {s.ponente}</span>}
                     <span className="block text-sm text-gris">
                       {s.hora ?? "Hora por confirmar"}
                       {s.tentativa && " · fecha tentativa"}

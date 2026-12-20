@@ -1,7 +1,40 @@
 // Datos del webinar en un solo lugar. Lo que diga "tentativa" o "por confirmar" se cambia aquí
 // y el sitio, los correos y la fila se actualizan solos.
 
-export type Sesion = { id: string; etiqueta: string; corta: string; hora: string | null; tentativa: boolean };
+export type Sesion = { id: string; ponente?: string; etiqueta: string; corta: string; hora: string | null; tentativa: boolean };
+
+// Webinar con ponente, el que hoy se promueve en la página: martes 12 de enero (sesión "enero-12").
+// Las cifras del estudio (márgenes, 41 %) NO se publican hasta verificarlas con las fuentes.
+export const ponentePrincipal = {
+  sesionId: "enero-12",
+  nombre: "Dra. Patricia Lamas",
+  credencial: "Investigadora SNII · Premiada por HEC Montréal",
+  bio: "Doctora en Gestión de la Educación Superior e investigadora del SNII. Coordina acciones de emprendimiento en el CETI y es cofundadora y presidenta de CycloFant A.C., empresa social. Enlace clave del Ecosistema Regional de Innovación y Emprendimiento de Jalisco. En 2024, HEC Montréal le otorgó dos premios internacionales: Most Transformative Entrepreneurial Journey y Most Impactful Educator.",
+  cita: "El conocimiento solo cobra sentido cuando transforma realidades.",
+  tituloCorto: "Evidencia dura",
+  subtitulo: "Cómo el Capitalismo Consciente protege tu margen bruto en tiempos de crisis",
+  tituloCompleto: "Evidencia Dura: Cómo el Capitalismo Consciente protege tu margen bruto en tiempos de crisis",
+  descripcion:
+    "Una charla para dueños, fundadores y directivos de PyMEs: la responsabilidad social no es filantropía, es una decisión financiera que cuida tu flujo, baja costos ocultos y protege tu margen cuando las ventas caen.",
+  temas: [
+    {
+      titulo: "Por qué la RSE de adorno es lo primero que se recorta",
+      texto: "Y cómo llevar tus decisiones conscientes al estado de resultados para que sobrevivan a una crisis.",
+    },
+    {
+      titulo: "Lo que dicen los datos sobre márgenes y resiliencia",
+      texto: "Qué muestra la investigación reciente sobre las empresas con propósito frente a las tradicionales cuando llega la crisis.",
+    },
+    {
+      titulo: "Cultura y propósito como capital",
+      texto: "Por qué lo que tu empresa cree influye en su reputación, y qué aprendemos de PyMEs mexicanas.",
+    },
+    {
+      titulo: "Tres palancas que puedes mover desde mañana",
+      texto: "Reducir el costo oculto de la rotación, cuidar tu cadena de proveedores y filtrar proyectos con criterios financieros.",
+    },
+  ],
+};
 
 export const webinar = {
   titulo: "Webinar Punto y Aparte",
@@ -19,7 +52,7 @@ export const webinar = {
   enlace: null as string | null,
   // Dos sesiones con el mismo contenido, en hora de Guadalajara.
   sesiones: [
-    { id: "enero-12", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:30 a. m.", tentativa: false },
+    { id: "enero-12", ponente: "Dra. Patricia Lamas", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:30 a. m.", tentativa: false },
     { id: "enero-28", etiqueta: "Jueves 28 de enero de 2027", corta: "28 de enero", hora: "7:00 a 9:00 p. m.", tentativa: false },
   ] as Sesion[],
   // Cupo de registros por sesión. Los primeros lugares de la fila pueden entrar a las dos sesiones.
