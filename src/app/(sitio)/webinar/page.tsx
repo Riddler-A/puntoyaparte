@@ -8,9 +8,24 @@ import { ProgresoFila, ProgresoFilaCargando } from "@/components/webinar/progres
 import { RegistroFila } from "@/components/webinar/registro-fila";
 import { webinar, type Sesion } from "@/lib/webinar";
 
+// Vista previa al compartir /webinar: la misma imagen del webinar del 12 de enero (la que se promueve hoy).
+const imagenCompartir = [
+  { url: "/ponentes/compartir-enero-12.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Webinar gratis de Punto y Aparte" },
+];
+
 export const metadata: Metadata = {
   title: "Webinar gratis",
   description: webinar.descripcion,
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: "Punto y Aparte",
+    url: "/webinar",
+    title: "Webinar gratis · Punto y Aparte",
+    description: webinar.descripcion,
+    images: imagenCompartir,
+  },
+  twitter: { card: "summary_large_image", title: "Webinar gratis", description: webinar.descripcion, images: imagenCompartir },
 };
 
 const preguntas = [
@@ -24,7 +39,7 @@ const preguntas = [
   },
   {
     pregunta: "¿Cómo se asignan los lugares?",
-    respuesta: `En el orden en que se registran. Cada webinar tiene cupo para ${webinar.cupoPorSesion} personas y la barra muestra el número real de lugares tomados.`,
+    respuesta: `En el orden en que se registran. Cada webinar tiene cupo para ${webinar.cupoEnVivo} personas y la barra muestra el número real de lugares tomados.`,
   },
   {
     pregunta: "¿Qué es la charla previa?",

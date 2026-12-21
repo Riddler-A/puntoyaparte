@@ -20,7 +20,14 @@ export function estadoFila() {
     capacidad: capacidadFila,
     sesiones: webinar.sesiones.map((s) => {
       const ocupados = ocupadosEn(s.id);
-      return { id: s.id, corta: s.corta, ocupados, disponibles: Math.max(0, webinar.cupoPorSesion - ocupados) };
+      return {
+        id: s.id,
+        corta: s.corta,
+        ocupados,
+        disponibles: Math.max(0, webinar.cupoPorSesion - ocupados),
+        // Lugares en vivo que se anuncian; después del cupo en vivo, lista de espera con grabación.
+        enVivo: Math.max(0, webinar.cupoEnVivo - ocupados),
+      };
     }),
   };
 }

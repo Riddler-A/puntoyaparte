@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { estadoFila } from "@/lib/fila";
-import { tramoDe, tramos } from "@/lib/webinar";
+import { tramoDe, tramos, webinar } from "@/lib/webinar";
 
 const colores = [
   { lleno: "bg-punto", fondo: "bg-punto/15", texto: "text-punto-oscuro" },
@@ -77,7 +77,7 @@ export async function BarraFila() {
           <div key={s.id} className="rounded-2xl bg-crema px-4 py-3">
             <dt className="text-gris">{s.corta}</dt>
             <dd className="font-semibold tabular-nums">
-              {s.disponibles > 0 ? `Quedan ${s.disponibles}` : "Llena"}
+              {s.disponibles > 0 ? `Cupo ${webinar.cupoEnVivo}` : "Llena"}
             </dd>
           </div>
         ))}

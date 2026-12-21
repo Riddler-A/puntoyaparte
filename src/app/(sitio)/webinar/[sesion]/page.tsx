@@ -141,7 +141,7 @@ async function Contenido({ params }: Props) {
               <Link href="/webinar#fila" className="boton-primario mt-6 w-full px-8 py-4 text-base">
                 Entra a la fila
               </Link>
-              <p className="mt-3 text-center text-sm text-gris">Gratis · {webinar.cupoPorSesion} lugares por webinar</p>
+              <p className="mt-3 text-center text-sm text-gris">Gratis · cupo de {webinar.cupoEnVivo} por webinar</p>
             </div>
           </div>
         </div>

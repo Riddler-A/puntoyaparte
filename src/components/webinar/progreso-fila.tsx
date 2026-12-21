@@ -10,6 +10,8 @@ export async function ProgresoFila({ oscuro = false }: { oscuro?: boolean }) {
   const llena = fila.total >= fila.capacidad;
   const tramo = llena ? null : tramoDe(siguiente);
   const restantes = tramo ? tramo.hasta - fila.total : 0;
+  // Se destaca el acceso a los dos webinars cuando el tramo lo incluye; si no, el primer beneficio.
+  const principal = tramo ? (tramo.beneficios.find((b) => b.includes("dos webinars")) ?? tramo.beneficios[0]) : "";
   const suave = oscuro ? "text-papel/70" : "text-gris";
 
   return (
@@ -31,7 +33,7 @@ export async function ProgresoFila({ oscuro = false }: { oscuro?: boolean }) {
       {tramo ? (
         <p className={`mt-3 text-sm ${suave}`}>
           Quedan <strong className={`tabular-nums ${oscuro ? "text-papel" : "text-tinta"}`}>{restantes}</strong> lugares con{" "}
-          <strong className={oscuro ? "text-papel" : "text-tinta"}>{tramo.beneficios[0].toLowerCase()}</strong>
+          <strong className={oscuro ? "text-papel" : "text-tinta"}>{principal.toLowerCase()}</strong>
           {tramo.beneficios.length > 1 &&
             ` y ${tramo.beneficios.length - 1} ${tramo.beneficios.length === 2 ? "beneficio" : "beneficios"} más`}
           .

@@ -78,7 +78,7 @@ const detallePatricia: Detalle = {
   // **texto** se muestra en negritas y __texto__ subrayado.
   enfoque:
     "Es una **decisión financiera**: cuidar el **flujo de caja**, reducir **costos ocultos** y __blindar el margen bruto__ cuando las ventas caen.",
-  formato: "45 a 60 minutos con diagnóstico rápido y preguntas al final.",
+  formato: "60 minutos con diagnóstico rápido y preguntas al final.",
   paraQuien: "Fundadores, dueños y directivos de pequeñas y medianas empresas. No necesitas un área de responsabilidad social.",
   puntos: [
     {
@@ -116,7 +116,7 @@ export const webinar = {
       id: "enero-12",
       etiqueta: "Martes 12 de enero de 2027",
       corta: "12 de enero",
-      hora: "9:00 a 10:30 a. m.",
+      hora: "9:00 a 10:00 a. m.",
       tentativa: false,
       subtitulo: "Mostrado con evidencia dura",
       titulo: "Cómo el capitalismo consciente protege tu margen bruto en tiempos de crisis",
@@ -142,7 +142,9 @@ export const webinar = {
     },
   ] as Sesion[],
   // Cupo de registros por webinar. Los primeros lugares de la fila entran a los dos.
-  cupoPorSesion: 100,
+  // Registro: se aceptan hasta 120 por webinar (no todos se conectan); hacia afuera se anuncia un cupo de 100.
+  cupoPorSesion: 120,
+  cupoEnVivo: 100,
   // Los lugares 1 a 50 de la fila entran a los dos webinars.
   lugaresDobleAcceso: 50,
 };
@@ -156,8 +158,8 @@ export const tramos = [
     desde: 1,
     hasta: 10,
     beneficios: [
-      "Acceso a los dos webinars",
       "Charla previa de 15 minutos en salas de 5 personas",
+      "Acceso a los dos webinars",
       "Grabación de los webinars",
       "Descuento en el boleto de Punto y Aparte 2027",
     ],
@@ -168,7 +170,7 @@ export const tramos = [
     beneficios: ["Acceso a los dos webinars", "Grabación", "Acceso prioritario a la preventa 2027"],
   },
   { desde: webinar.lugaresDobleAcceso + 1, hasta: 120, beneficios: ["Un webinar a elegir", "Grabación"] },
-  { desde: 121, hasta: capacidadFila, beneficios: ["Un webinar a elegir", "Las dos herramientas gratuitas"] },
+  { desde: 121, hasta: capacidadFila, beneficios: ["Un webinar a elegir"] },
 ];
 
 export const tramoDe = (lugar: number) => tramos.find((t) => lugar >= t.desde && lugar <= t.hasta) ?? tramos[tramos.length - 1];
