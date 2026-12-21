@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titulo = `Webinar del ${s.corta}${s.ponente ? ` con ${s.ponente.corto}` : ""}`;
   const descripcion = s.titulo ? `${s.titulo}. ${s.etiqueta}, gratis y en línea.` : s.resumen;
   const imagenes = s.imagenCompartir
-    ? [{ url: s.imagenCompartir, width: 1200, height: 630, alt: `${titulo}: ${s.titulo ?? "tema por anunciar"}` }]
+    ? [{ url: s.imagenCompartir, type: "image/jpeg", width: 1200, height: 630, alt: `${titulo}: ${s.titulo ?? "tema por anunciar"}` }]
     : undefined;
   return {
     title: titulo,

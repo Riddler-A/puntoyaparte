@@ -124,7 +124,7 @@ export const webinar = {
         "Por qué cuidar a tu gente y a tus proveedores es una decisión financiera: qué muestran los datos de 2017 a 2021 y tres palancas que una pyme puede usar sin crear un departamento.",
       ponente: patricia,
       detalle: detallePatricia,
-      imagenCompartir: "/ponentes/compartir-enero-12.png",
+      imagenCompartir: "/ponentes/compartir-enero-12.jpg",
     },
     {
       id: "enero-28",
