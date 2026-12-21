@@ -44,8 +44,8 @@ export const patricia: Ponente = {
   nombre: "Dra. Patricia Alejandra Lamas Huerta",
   corto: "Dra. Patricia Lamas",
   iniciales: "PL",
-  // Foto provisional; Alexis conseguirá una de mejor resolución.
-  foto: "/ponentes/patricia-lamas.webp",
+  // Foto en buena resolución que pasó Alexis (21 dic 2026).
+  foto: "/ponentes/patricia-lamas-hd.webp",
   credenciales: "Investigadora nacional, académica del CETI y presidenta de la empresa social CycloFant A.C.",
   semblanza:
     "Doctora en Gestión de la Educación Superior, investigadora del Sistema Nacional de Investigadoras e Investigadores y académica titular en el CETI, donde coordina acciones de emprendimiento. Es cofundadora y presidenta de la empresa social CycloFant A.C. y vinculadora del ecosistema de innovación y emprendimiento de Jalisco.",
