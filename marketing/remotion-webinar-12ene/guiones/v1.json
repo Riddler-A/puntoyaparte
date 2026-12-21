@@ -1,0 +1,38 @@
+{
+  "video": "v1",
+  "idioma": "es-MX",
+  "tono": "cercano, seguro, sin prisa",
+  "lineas": [
+    {
+      "ini": 0.3,
+      "fin": 6.6,
+      "texto": "¿Pagar a tiempo, capacitar a tu gente y cuidar a tu equipo de verdad te cuesta margen?"
+    },
+    {
+      "ini": 7.3,
+      "fin": 13.6,
+      "texto": "Es viernes, siete de la noche. La oficina está vacía y tú sigues con la calculadora y la nómina."
+    },
+    {
+      "ini": 14.2,
+      "fin": 17.8,
+      "texto": "Cada vez que sumas algo social, el número baja."
+    },
+    {
+      "ini": 18.3,
+      "fin": 21.6,
+      "texto": "¿Y si lo que te cuesta… es no hacerlo?"
+    },
+    {
+      "ini": 22.3,
+      "fin": 30.0,
+      "texto": "Cinco años de datos, de 2017 a 2021. Los presenta la doctora Patricia Lamas el 12 de enero.",
+      "voz": "Cinco años de datos, de dos mil diecisiete a dos mil veintiuno. Los presenta la doctora Patricia Lamas el doce de enero."
+    },
+    {
+      "ini": 31.0,
+      "fin": 34.0,
+      "texto": "Entra a la fila. Es gratis."
+    }
+  ]
+}
