@@ -27,6 +27,8 @@ export type Sesion = {
   ponente: Ponente | null;
   // Mientras sea null, la página de detalle solo muestra la fecha, el resumen y al ponente.
   detalle: Detalle | null;
+  // Imagen de 1200 x 630 que aparece al compartir el enlace (WhatsApp, Facebook, LinkedIn). Sin ella se usa la del sitio.
+  imagenCompartir: string | null;
 };
 
 // Contenido de un webinar para su página de detalle.
@@ -122,6 +124,7 @@ export const webinar = {
         "Por qué cuidar a tu gente y a tus proveedores es una decisión financiera: qué muestran los datos de 2017 a 2021 y tres palancas que una pyme puede usar sin crear un departamento.",
       ponente: patricia,
       detalle: detallePatricia,
+      imagenCompartir: "/ponentes/compartir-enero-12.png",
     },
     {
       id: "enero-28",
@@ -135,6 +138,7 @@ export const webinar = {
         "Finanzas conscientes para pymes: claridad, criterio, creación de valor y continuidad. El tema exacto se anuncia pronto.",
       ponente: daniel,
       detalle: null,
+      imagenCompartir: null,
     },
   ] as Sesion[],
   // Cupo de registros por webinar. Los primeros lugares de la fila entran a los dos.

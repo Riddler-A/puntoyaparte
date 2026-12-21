@@ -25,9 +25,29 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = buscar((await params).sesion);
   if (!s) return {};
+  const titulo = `Webinar del ${s.corta}${s.ponente ? ` con ${s.ponente.corto}` : ""}`;
+  const descripcion = s.titulo ? `${s.titulo}. ${s.etiqueta}, gratis y en línea.` : s.resumen;
+  const imagenes = s.imagenCompartir
+    ? [{ url: s.imagenCompartir, width: 1200, height: 630, alt: `${titulo}: ${s.titulo ?? "tema por anunciar"}` }]
+    : undefined;
   return {
-    title: `Webinar del ${s.corta}${s.ponente ? ` con ${s.ponente.corto}` : ""}`,
-    description: s.resumen,
+    title: titulo,
+    description: descripcion,
+    openGraph: {
+      type: "website",
+      locale: "es_MX",
+      siteName: "Punto y Aparte",
+      url: `/webinar/${s.id}`,
+      title: `${titulo} · Punto y Aparte`,
+      description: descripcion,
+      images: imagenes,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titulo,
+      description: descripcion,
+      images: imagenes,
+    },
   };
 }
 
