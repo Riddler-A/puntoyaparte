@@ -113,7 +113,14 @@ export function correoResultado(para: string, nombre: string, asunto: string, li
 }
 
 // Confirmación del lugar en la fila del webinar.
-export function correoFila(para: string, nombre: string, lugar: number, sesiones: string[], beneficios: string[]): Mensaje {
+export function correoFila(
+  para: string,
+  nombre: string,
+  lugar: number,
+  sesiones: string[],
+  beneficios: string[],
+  calendario: { etiqueta: string; url: string }[] = [],
+): Mensaje {
   const cuerpo = [
     `Hola ${nombre},`,
     "",
@@ -122,6 +129,13 @@ export function correoFila(para: string, nombre: string, lugar: number, sesiones
     sesiones.length > 1 ? "Entras a los dos webinars:" : "Tu webinar:",
     ...sesiones.map((s) => `• ${s}`),
     "",
+    ...(calendario.length
+      ? [
+          calendario.length > 1 ? "Agrégalos a tu Google Calendar:" : "Agrégalo a tu Google Calendar:",
+          ...calendario.flatMap((c) => [`${c.etiqueta}: ${c.url}`]),
+          "",
+        ]
+      : []),
     "Con tu lugar te llevas:",
     ...beneficios.map((b) => `• ${b}`),
     "",

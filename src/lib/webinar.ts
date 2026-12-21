@@ -18,6 +18,9 @@ export type Sesion = {
   etiqueta: string;
   corta: string;
   hora: string | null;
+  // Inicio y fin exactos con la zona de Guadalajara (UTC-6), para el botón de Google Calendar.
+  inicio: string | null;
+  fin: string | null;
   tentativa: boolean;
   // Frase corta que va debajo del título.
   subtitulo: string | null;
@@ -117,6 +120,8 @@ export const webinar = {
       etiqueta: "Martes 12 de enero de 2027",
       corta: "12 de enero",
       hora: "9:00 a 10:00 a. m.",
+      inicio: "2027-01-12T09:00:00-06:00",
+      fin: "2027-01-12T10:00:00-06:00",
       tentativa: false,
       subtitulo: "Mostrado con evidencia dura",
       titulo: "Cómo el capitalismo consciente protege tu margen bruto en tiempos de crisis",
@@ -131,6 +136,8 @@ export const webinar = {
       etiqueta: "Jueves 28 de enero de 2027",
       corta: "28 de enero",
       hora: "7:00 a 9:00 p. m.",
+      inicio: "2027-01-28T19:00:00-06:00",
+      fin: "2027-01-28T21:00:00-06:00",
       tentativa: false,
       subtitulo: null,
       titulo: null,
@@ -182,3 +189,24 @@ export const textoSesion = (s: Sesion) =>
     s.ponente ? `, con ${s.ponente.corto}` : "",
   ].join("");
 
+
+// Enlace para agregar un webinar a Google Calendar. Null si aún no tiene hora exacta.
+export function enlaceCalendarioSesion(s: Sesion, sitio: string) {
+  if (!s.inicio || !s.fin) return null;
+  const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const detalles = [
+    s.titulo ? `«${s.titulo}»` : "Webinar gratuito de Punto y Aparte.",
+    s.ponente ? `Con ${s.ponente.nombre}.` : "",
+    "",
+    webinar.enlace ? `Enlace para entrar: ${webinar.enlace}` : "El enlace para entrar te llegará por correo antes de la sesión.",
+    `Más información: ${sitio}/webinar/${s.id}`,
+  ].join("\n");
+  return `https://calendar.google.com/calendar/render?${new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Webinar Punto y Aparte${s.ponente ? ` · ${s.ponente.corto}` : ""}`,
+    dates: `${utc(s.inicio)}/${utc(s.fin)}`,
+    ctz: "America/Mexico_City",
+    details: detalles,
+    location: "En línea",
+  })}`;
+}

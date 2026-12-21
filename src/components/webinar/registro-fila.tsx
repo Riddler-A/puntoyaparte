@@ -283,6 +283,26 @@ function Confirmacion({ estado }: { estado: EstadoFila }) {
           <li key={s}>{s}</li>
         ))}
       </ul>
+      {(estado.calendario?.length ?? 0) > 0 && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {estado.calendario?.map((c) => (
+            <a
+              key={c.url}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => evento("agregar_calendario", { sesion: c.etiqueta })}
+              className="boton bg-papel px-5 py-3 text-tinta hover:bg-crema"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>
+              Agregar {(estado.calendario?.length ?? 0) > 1 ? `el ${c.etiqueta} ` : ""}a Google Calendar
+            </a>
+          ))}
+        </div>
+      )}
 
       <h4 className="mt-6 text-sm font-semibold text-papel/60">Con tu lugar te llevas</h4>
       <ul className="mt-2 space-y-1">

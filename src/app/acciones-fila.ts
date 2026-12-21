@@ -3,7 +3,8 @@
 import { z } from "zod";
 import { avisoInterno, correoFila, enviar } from "@/lib/correo";
 import { DOBLE, registrarEnFila } from "@/lib/fila";
-import { textoSesion, tramoDe, webinar } from "@/lib/webinar";
+import { sitioUrl } from "@/lib/evento";
+import { enlaceCalendarioSesion, textoSesion, tramoDe, webinar } from "@/lib/webinar";
 
 export type EstadoFila = {
   ok: boolean;
@@ -12,6 +13,8 @@ export type EstadoFila = {
   valores?: Record<string, string>;
   lugar?: number;
   sesiones?: string[];
+  // Un botón de Google Calendar por cada webinar que le toca.
+  calendario?: { etiqueta: string; url: string }[];
   beneficios?: string[];
   yaRegistrado?: boolean;
 };
@@ -73,11 +76,16 @@ export async function entrarALaFila(_previo: EstadoFila, formData: FormData): Pr
     return { ok: false, mensaje: "La fila ya está completa. Escríbenos y te avisamos si se abre otra sesión.", valores };
   }
 
-  const sesiones = webinar.sesiones.filter((s) => resultado.sesion === DOBLE || s.id === resultado.sesion).map(textoSesion);
+  const suyas = webinar.sesiones.filter((s) => resultado.sesion === DOBLE || s.id === resultado.sesion);
+  const sesiones = suyas.map(textoSesion);
+  const calendario = suyas.flatMap((s) => {
+    const url = enlaceCalendarioSesion(s, sitioUrl);
+    return url ? [{ etiqueta: s.corta, url }] : [];
+  });
   const beneficios = tramoDe(resultado.lugar).beneficios;
 
   if (resultado.nuevo) {
-    await enviar(correoFila(email, r.data.nombre, resultado.lugar, sesiones, beneficios));
+    await enviar(correoFila(email, r.data.nombre, resultado.lugar, sesiones, beneficios, calendario));
     const aviso = avisoInterno("Fila del webinar", {
       nombre: r.data.nombre,
       email,
@@ -97,6 +105,7 @@ export async function entrarALaFila(_previo: EstadoFila, formData: FormData): Pr
       : `Ya estabas en la fila con ${email}. Conservas tu lugar.`,
     lugar: resultado.lugar,
     sesiones,
+    calendario,
     beneficios,
     yaRegistrado: !resultado.nuevo,
   };
