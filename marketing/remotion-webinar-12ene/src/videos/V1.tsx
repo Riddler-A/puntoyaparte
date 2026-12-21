@@ -9,7 +9,6 @@ import { Reveal } from "../componentes/Reveal";
 import { Personaje } from "../componentes/Personaje";
 import { Camara, Etiqueta3D, Luces, Oficina, Plataforma } from "../componentes/Mundo3D";
 import { Subtitulos, Linea } from "../componentes/Subtitulos";
-import { ChipPatricia } from "../componentes/ChipPatricia";
 import { TarjetaFinal } from "../componentes/TarjetaFinal";
 import { Cortinillas } from "../componentes/Cortinilla";
 
@@ -241,9 +240,6 @@ export const V1: React.FC<{ voz?: VozLinea[] | null; musica?: string | null }> =
         </Sequence>
         <Sequence from={0} durationInFrames={s(30.5)}>
           <Subtitulos lineas={lineas} y={1390} />
-        </Sequence>
-        <Sequence from={s(1.0)} durationInFrames={s(29.5)}>
-          <ChipPatricia desde={0} />
         </Sequence>
         <Cortinillas cortes={CORTES} />
         {voz
