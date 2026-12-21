@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/marca/logo-punto-y-aparte.png";
 import { BotonEncabezado } from "@/components/boton-encabezado";
+import { MenuMovil } from "@/components/menu-movil";
 import { edicion } from "@/lib/evento";
 
 export function Encabezado() {
@@ -22,6 +23,7 @@ export function Encabezado() {
             Patrocina
           </Link>
           <BotonEncabezado />
+          <MenuMovil />
         </nav>
       </div>
     </header>
