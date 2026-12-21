@@ -9,7 +9,7 @@ import { ponentePrincipal as pp, webinar } from "@/lib/webinar";
 
 export const metadata: Metadata = {
   title: `${pp.tituloCorto}: ${pp.nombre} · Webinar gratis`,
-  description: `${pp.subtitulo}. Webinar gratuito en línea, martes 12 de enero, 9:00 a 10:30 a. m. (hora de Guadalajara). Cupo limitado.`,
+  description: `${pp.subtitulo}. Webinar gratuito en línea, martes 12 de enero, 9:00 a 10:00 a. m. (hora de Guadalajara). Cupo limitado.`,
   openGraph: {
     title: `${pp.tituloCorto}. ${pp.subtitulo}`,
     description: "Webinar gratuito con la Dra. Patricia Lamas · Martes 12 de enero · 9:00 a. m. (GDL) · En línea · Cupo 100",
@@ -73,7 +73,7 @@ export default function PaginaWebinar() {
             Con <strong className="text-papel">{pp.nombre}</strong> · {pp.credencial}
           </p>
           <p className="mt-6 inline-block rounded-full border border-papel/25 px-4 py-2 text-sm">
-            Martes 12 de enero de 2027 · 9:00 a 10:30 a. m.
+            Martes 12 de enero de 2027 · 9:00 a 10:00 a. m.
             <span className="text-papel/60"> · hora de Guadalajara</span>
           </p>
           <br />
@@ -108,7 +108,7 @@ export default function PaginaWebinar() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 text-sm text-gris">Duración: 90 minutos, con diagnóstico rápido y espacio para tus preguntas.</p>
+          <p className="mt-8 text-sm text-gris">La charla dura 60 minutos, con diagnóstico rápido y espacio para tus preguntas.</p>
         </div>
       </section>
 

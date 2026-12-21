@@ -52,7 +52,7 @@ export const webinar = {
   enlace: null as string | null,
   // Dos sesiones con el mismo contenido, en hora de Guadalajara.
   sesiones: [
-    { id: "enero-12", ponente: "Dra. Patricia Lamas", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:30 a. m.", tentativa: false },
+    { id: "enero-12", ponente: "Dra. Patricia Lamas", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:00 a. m.", tentativa: false },
     { id: "enero-28", etiqueta: "Jueves 28 de enero de 2027", corta: "28 de enero", hora: "7:00 a 9:00 p. m.", tentativa: false },
   ] as Sesion[],
   // Registro: se aceptan hasta 120 por sesión (sobreventa, porque no todos se conectan).
