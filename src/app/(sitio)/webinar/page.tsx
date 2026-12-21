@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Punto, TituloSeccion } from "@/components/secciones";
@@ -113,7 +114,15 @@ export default function PaginaWebinar() {
 
       <section className="contenedor py-16 sm:py-24">
         <div className="grid gap-10 md:grid-cols-[auto_1fr] md:items-start">
-          <span aria-hidden className="block size-24 rounded-full bg-punto" />
+          <span className="block size-40 overflow-hidden rounded-full ring-8 ring-punto sm:size-48">
+            <Image
+              src="/ponentes/patricia-lamas.jpg"
+              alt="Dra. Patricia Lamas"
+              width={400}
+              height={400}
+              className="size-full object-cover"
+            />
+          </span>
           <div>
             <p className="eyebrow">Quién la imparte</p>
             <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{pp.nombre}</h2>
