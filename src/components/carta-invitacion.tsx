@@ -133,7 +133,7 @@ function Carta({ invitado, aceptar }: { invitado: Invitado; aceptar: () => void 
       <footer className="mt-10 border-t border-tinta/10 pt-6">
         <p className="font-display text-xl font-semibold italic">— {invitado.invitaPor}</p>
         <p className="text-sm text-gris">
-          {contacto.cargo}, Punto y Aparte
+          {invitado.cargoInvita}, Punto y Aparte
         </p>
         <p className="mt-4 text-sm text-gris">
           ¿Prefieres platicarlo antes?{" "}

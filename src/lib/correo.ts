@@ -119,7 +119,7 @@ export function correoFila(para: string, nombre: string, lugar: number, sesiones
     "",
     `Tienes el lugar ${lugar} en la fila del ${webinar.titulo.toLowerCase()}.`,
     "",
-    sesiones.length > 1 ? "Puedes entrar a las dos sesiones:" : "Tu sesión:",
+    sesiones.length > 1 ? "Entras a los dos webinars:" : "Tu webinar:",
     ...sesiones.map((s) => `• ${s}`),
     "",
     "Con tu lugar te llevas:",

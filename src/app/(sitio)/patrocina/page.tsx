@@ -248,7 +248,6 @@ export default function Patrocina() {
               Déjanos tus datos y te enviamos la propuesta completa con montos y disponibilidad.
             </p>
             <div className="mt-10 space-y-1 text-sm text-papel/70">
-              <p className="font-semibold text-papel">{contacto.nombre} · {contacto.cargo}</p>
               <p><a href={contacto.whatsapp} className="hover:text-papel">{contacto.telefono}</a></p>
               <p><a href={`mailto:${contacto.email}`} className="break-all hover:text-papel">{contacto.email}</a></p>
             </div>

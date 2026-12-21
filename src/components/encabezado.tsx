@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/marca/logo-punto-y-aparte.png";
+import { BotonEncabezado } from "@/components/boton-encabezado";
 import { edicion } from "@/lib/evento";
 
 export function Encabezado() {
@@ -14,12 +15,13 @@ export function Encabezado() {
           <Link href={`/${edicion.anio}`} className="hidden rounded-full px-3 py-2 hover:bg-arena/60 sm:block">
             Edición {edicion.anio}
           </Link>
+          <Link href="/webinar" className="hidden rounded-full px-3 py-2 hover:bg-arena/60 sm:block">
+            Webinar
+          </Link>
           <Link href="/patrocina" className="hidden rounded-full px-3 py-2 hover:bg-arena/60 sm:block">
             Patrocina
           </Link>
-          <Link href={`/${edicion.anio}/boletos`} className="boton-primario px-4 py-2">
-            Aparta tu lugar
-          </Link>
+          <BotonEncabezado />
         </nav>
       </div>
     </header>

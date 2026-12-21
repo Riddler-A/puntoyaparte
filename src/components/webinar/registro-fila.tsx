@@ -56,9 +56,9 @@ const tarjetas: Tarjeta[] = [
   },
   {
     campo: "sesion",
-    pregunta: "¿Qué fecha se te acomoda?",
-    nota: "Las dos sesiones tienen el mismo contenido. Si quedas entre los primeros lugares, puedes entrar a las dos.",
-    validar: (v) => (webinar.sesiones.some((s) => s.id === v) ? null : "Elige una fecha."),
+    pregunta: "¿A qué webinar quieres entrar?",
+    nota: `Cada fecha tiene un tema distinto. Si quedas entre los primeros ${webinar.lugaresDobleAcceso} lugares, entras a los dos.`,
+    validar: (v) => (webinar.sesiones.some((s) => s.id === v) ? null : "Elige un webinar."),
   },
 ];
 
@@ -185,6 +185,10 @@ export function RegistroFila() {
                   />
                   <span>
                     <span className="block font-semibold">{s.etiqueta}</span>
+                    <span className="block text-sm">
+                      {s.titulo ?? "Tema por anunciar"}
+                      {s.ponente && <span className="text-gris"> · {s.ponente.corto}</span>}
+                    </span>
                     <span className="block text-sm text-gris">
                       {s.hora ?? "Hora por confirmar"}
                       {s.tentativa && " · fecha tentativa"}
@@ -272,7 +276,7 @@ function Confirmacion({ estado }: { estado: EstadoFila }) {
       <p className="mt-3 text-papel/75">{estado.mensaje}</p>
 
       <h4 className="mt-8 text-sm font-semibold text-papel/60">
-        {(estado.sesiones?.length ?? 0) > 1 ? "Puedes entrar a las dos sesiones" : "Tu sesión"}
+        {(estado.sesiones?.length ?? 0) > 1 ? "Entras a los dos webinars" : "Tu webinar"}
       </h4>
       <ul className="mt-2 space-y-1">
         {estado.sesiones?.map((s) => (

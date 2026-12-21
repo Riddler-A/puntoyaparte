@@ -18,6 +18,7 @@ export function Pie() {
           <ul className="space-y-2 text-papel/80">
             <li><Link href={`/${edicion.anio}`} className="hover:text-papel">Edición {edicion.anio}</Link></li>
             <li><Link href={`/${edicion.anio}/boletos`} className="hover:text-papel">Boletos</Link></li>
+            <li><Link href="/webinar" className="hover:text-papel">Webinar</Link></li>
             <li><Link href="/patrocina" className="hover:text-papel">Patrocina</Link></li>
             <li><Link href="/privacidad" className="hover:text-papel">Aviso de privacidad</Link></li>
           </ul>
@@ -25,7 +26,6 @@ export function Pie() {
         <div className="text-sm">
           <p className="eyebrow mb-3">Contacto</p>
           <ul className="space-y-2 text-papel/80">
-            <li>{contacto.nombre} · {contacto.cargo}</li>
             <li><a href={contacto.whatsapp} className="hover:text-papel">{contacto.telefono}</a></li>
             <li><a href={`mailto:${contacto.email}`} className="break-all hover:text-papel">{contacto.email}</a></li>
             <li><a href={contacto.instagram} className="hover:text-papel">{contacto.instagramUsuario}</a></li>

@@ -6,6 +6,8 @@ export type Invitado = {
   nombre: string;
   nombreCompleto: string;
   invitaPor: string;
+  // Cargo de quien invita; se muestra en la firma de la carta.
+  cargoInvita: string;
 };
 
 export const invitados: Invitado[] = [
@@ -14,6 +16,7 @@ export const invitados: Invitado[] = [
     nombre: "Oscar",
     nombreCompleto: "Oscar Zúñiga",
     invitaPor: "Víctor Hernández",
+    cargoInvita: "Comercialización",
   },
 ];
 
