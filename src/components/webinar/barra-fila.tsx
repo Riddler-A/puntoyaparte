@@ -77,7 +77,7 @@ export async function BarraFila() {
           <div key={s.id} className="rounded-2xl bg-crema px-4 py-3">
             <dt className="text-gris">{s.corta}</dt>
             <dd className="font-semibold tabular-nums">
-              {s.disponibles > 0 ? `Quedan ${s.disponibles}` : "Llena"}
+              {s.enVivo > 0 ? `Quedan ${s.enVivo} en vivo` : s.disponibles > 0 ? "Lista de espera con grabación" : "Llena"}
             </dd>
           </div>
         ))}

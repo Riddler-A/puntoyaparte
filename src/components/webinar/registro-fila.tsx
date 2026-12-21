@@ -57,7 +57,7 @@ const tarjetas: Tarjeta[] = [
   {
     campo: "sesion",
     pregunta: "¿Qué fecha se te acomoda?",
-    nota: "Las dos sesiones tienen el mismo contenido. Si quedas entre los primeros lugares, puedes entrar a las dos.",
+    nota: "Las dos sesiones tienen el mismo contenido. Si quedas entre los primeros 50 lugares, puedes entrar a las dos.",
     validar: (v) => (webinar.sesiones.some((s) => s.id === v) ? null : "Elige una fecha."),
   },
 ];

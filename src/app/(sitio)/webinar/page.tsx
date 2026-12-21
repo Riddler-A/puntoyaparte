@@ -38,12 +38,12 @@ const preguntas = [
   },
   {
     pregunta: "¿Cómo se asignan los lugares?",
-    respuesta: `En el orden en que se registran. El cupo es de ${webinar.cupoPorSesion} personas por sesión y la barra muestra el número real de lugares tomados.`,
+    respuesta: `En el orden en que se registran. Hay ${webinar.cupoEnVivo} lugares en vivo por sesión. Si se llenan, puedes quedar en lista de espera con la grabación. La barra muestra el número real de lugares tomados.`,
   },
   {
     pregunta: "¿Qué es la charla previa?",
     respuesta:
-      "Quince minutos antes de empezar, los primeros lugares de la fila platican en salas pequeñas de 5 personas con otros dueños y directivos.",
+      "Quince minutos antes de empezar, los primeros 10 lugares de la fila platican en salas pequeñas de 5 personas con otros dueños y directivos.",
   },
   {
     pregunta: "¿Y si no puedo asistir?",
@@ -63,7 +63,7 @@ export default function PaginaWebinar() {
       <section className="relative overflow-hidden bg-tinta text-papel">
         <Punto className="-top-36 -right-40 size-64 sm:top-auto sm:-right-24 sm:-bottom-32 sm:size-[28rem]" />
         <div className="contenedor relative py-16 sm:py-24">
-          <p className="eyebrow">Webinar gratuito · en línea · cupo {webinar.cupoPorSesion}</p>
+          <p className="eyebrow">Webinar gratuito · en línea · cupo {webinar.cupoEnVivo}</p>
           <h1 className="mt-6 max-w-3xl font-display text-6xl leading-[0.95] font-bold tracking-tight text-balance sm:text-8xl">
             {pp.tituloCorto.toLowerCase()}
             <span className="text-punto">.</span>

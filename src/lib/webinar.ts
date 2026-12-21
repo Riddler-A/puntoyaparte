@@ -55,9 +55,12 @@ export const webinar = {
     { id: "enero-12", ponente: "Dra. Patricia Lamas", etiqueta: "Martes 12 de enero de 2027", corta: "12 de enero", hora: "9:00 a 10:30 a. m.", tentativa: false },
     { id: "enero-28", etiqueta: "Jueves 28 de enero de 2027", corta: "28 de enero", hora: "7:00 a 9:00 p. m.", tentativa: false },
   ] as Sesion[],
-  // Cupo de registros por sesión. Los primeros lugares de la fila pueden entrar a las dos sesiones.
-  cupoPorSesion: 100,
-  lugaresDobleAcceso: 10,
+  // Registro: se aceptan hasta 120 por sesión (sobreventa, porque no todos se conectan).
+  // Hacia afuera se anuncian 100 lugares en vivo; del 101 al 120 quedan en lista de espera con la grabación.
+  cupoPorSesion: 120,
+  cupoEnVivo: 100,
+  // Los primeros 50 de la fila pueden entrar a las dos sesiones.
+  lugaresDobleAcceso: 50,
 };
 
 // Personas distintas que caben en la fila: los de doble acceso ocupan un lugar en cada sesión.
@@ -67,17 +70,17 @@ export const capacidadFila = webinar.sesiones.length * webinar.cupoPorSesion - w
 export const tramos = [
   {
     desde: 1,
-    hasta: webinar.lugaresDobleAcceso,
+    hasta: 10,
     beneficios: [
-      "Acceso a las dos sesiones",
       "Charla previa de 15 minutos en salas de 5 personas",
+      "Acceso a las dos sesiones",
       "Grabación del webinar",
       "Descuento en el boleto de Punto y Aparte 2027",
     ],
   },
-  { desde: 11, hasta: 50, beneficios: ["Una sesión a elegir", "Grabación del webinar", "Acceso prioritario a la preventa 2027"] },
+  { desde: 11, hasta: 50, beneficios: ["Acceso a las dos sesiones", "Grabación del webinar", "Acceso prioritario a la preventa 2027"] },
   { desde: 51, hasta: 120, beneficios: ["Una sesión a elegir", "Grabación del webinar"] },
-  { desde: 121, hasta: capacidadFila, beneficios: ["Una sesión a elegir", "Las dos herramientas gratuitas"] },
+  { desde: 121, hasta: capacidadFila, beneficios: ["Una sesión a elegir"] },
 ];
 
 export const tramoDe = (lugar: number) => tramos.find((t) => lugar >= t.desde && lugar <= t.hasta) ?? tramos[tramos.length - 1];
