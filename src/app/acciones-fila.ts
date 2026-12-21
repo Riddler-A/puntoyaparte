@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { avisoInterno, correoFila, enviar } from "@/lib/correo";
-import { DOBLE, enListaDeEspera, registrarEnFila } from "@/lib/fila";
+import { DOBLE, registrarEnFila } from "@/lib/fila";
 import { textoSesion, tramoDe, webinar } from "@/lib/webinar";
 
 export type EstadoFila = {
@@ -14,7 +14,6 @@ export type EstadoFila = {
   sesiones?: string[];
   beneficios?: string[];
   yaRegistrado?: boolean;
-  enEspera?: boolean;
 };
 
 const telefonoValido = (v: string) => {
@@ -76,10 +75,9 @@ export async function entrarALaFila(_previo: EstadoFila, formData: FormData): Pr
 
   const sesiones = webinar.sesiones.filter((s) => resultado.sesion === DOBLE || s.id === resultado.sesion).map(textoSesion);
   const beneficios = tramoDe(resultado.lugar).beneficios;
-  const enEspera = enListaDeEspera(resultado.lugar, resultado.sesion);
 
   if (resultado.nuevo) {
-    await enviar(correoFila(email, r.data.nombre, resultado.lugar, sesiones, beneficios, enEspera));
+    await enviar(correoFila(email, r.data.nombre, resultado.lugar, sesiones, beneficios));
     const aviso = avisoInterno("Fila del webinar", {
       nombre: r.data.nombre,
       email,
@@ -88,7 +86,6 @@ export async function entrarALaFila(_previo: EstadoFila, formData: FormData): Pr
       lugar: String(resultado.lugar),
       sesion: resultado.sesion,
       whatsapp: r.data.whatsapp_ok ? "sí" : "no",
-      lista_de_espera: enEspera ? "sí" : undefined,
     });
     if (aviso) await enviar(aviso);
   }
@@ -102,6 +99,5 @@ export async function entrarALaFila(_previo: EstadoFila, formData: FormData): Pr
     sesiones,
     beneficios,
     yaRegistrado: !resultado.nuevo,
-    enEspera,
   };
 }

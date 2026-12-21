@@ -113,20 +113,13 @@ export function correoResultado(para: string, nombre: string, asunto: string, li
 }
 
 // Confirmación del lugar en la fila del webinar.
-export function correoFila(para: string, nombre: string, lugar: number, sesiones: string[], beneficios: string[], enEspera = false): Mensaje {
+export function correoFila(para: string, nombre: string, lugar: number, sesiones: string[], beneficios: string[]): Mensaje {
   const cuerpo = [
     `Hola ${nombre},`,
     "",
     `Tienes el lugar ${lugar} en la fila del ${webinar.titulo.toLowerCase()}.`,
     "",
-    ...(enEspera
-      ? [
-          "Los lugares en vivo de tu sesión ya se llenaron, así que quedaste en lista de espera.",
-          "Si se libera un lugar te avisamos; si no, recibirás la grabación por correo.",
-          "",
-        ]
-      : []),
-    sesiones.length > 1 ? "Puedes entrar a las dos sesiones:" : enEspera ? "Tu sesión (lista de espera):" : "Tu sesión:",
+    sesiones.length > 1 ? "Puedes entrar a las dos sesiones:" : "Tu sesión:",
     ...sesiones.map((s) => `• ${s}`),
     "",
     "Con tu lugar te llevas:",
