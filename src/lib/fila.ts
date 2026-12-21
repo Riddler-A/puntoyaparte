@@ -32,6 +32,17 @@ export function estadoFila() {
   };
 }
 
+// ¿Quedó en lista de espera? Es cuando, dentro de su sesión, su posición pasa del cupo en vivo.
+export function enListaDeEspera(lugar: number, sesion: string): boolean {
+  if (sesion === DOBLE) return false;
+  const posicion = (
+    baseDeDatos()
+      .prepare("SELECT COUNT(*) AS n FROM fila_webinar WHERE (sesion = ? OR sesion = ?) AND lugar <= ?")
+      .get(sesion, DOBLE, lugar) as { n: number }
+  ).n;
+  return posicion > webinar.cupoEnVivo;
+}
+
 export type EstadoFila = ReturnType<typeof estadoFila>;
 
 type Registro = { nombre: string; email: string; telefono: string; giro: string; sesion: string; whatsapp_ok: boolean };

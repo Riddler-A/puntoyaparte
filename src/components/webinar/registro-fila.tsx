@@ -271,9 +271,15 @@ function Confirmacion({ estado }: { estado: EstadoFila }) {
       <p className="mt-6 eyebrow">{estado.yaRegistrado ? "Ya tenías lugar" : "Estás en la fila"}</p>
       <h3 className="mt-2 font-display text-5xl font-bold tabular-nums">#{estado.lugar}</h3>
       <p className="mt-3 text-papel/75">{estado.mensaje}</p>
+      {estado.enEspera && (
+        <p className="mt-4 rounded-2xl bg-papel/10 px-4 py-3 text-sm">
+          Los lugares en vivo de tu sesión ya se llenaron: quedaste en <strong>lista de espera</strong>. Si se libera un lugar te
+          avisamos; si no, recibirás la grabación por correo.
+        </p>
+      )}
 
       <h4 className="mt-8 text-sm font-semibold text-papel/60">
-        {(estado.sesiones?.length ?? 0) > 1 ? "Puedes entrar a las dos sesiones" : "Tu sesión"}
+        {(estado.sesiones?.length ?? 0) > 1 ? "Puedes entrar a las dos sesiones" : estado.enEspera ? "Tu sesión (lista de espera)" : "Tu sesión"}
       </h4>
       <ul className="mt-2 space-y-1">
         {estado.sesiones?.map((s) => (

@@ -108,7 +108,7 @@ export default function PaginaWebinar() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 text-sm text-gris">Duración: 90 minutos, con diagnóstico rápido y espacio para tus preguntas.</p>
+          <p className="mt-8 text-sm text-gris">La charla dura 60 minutos, con diagnóstico rápido y espacio para tus preguntas. La sesión está reservada de 9:00 a 10:30.</p>
         </div>
       </section>
 
