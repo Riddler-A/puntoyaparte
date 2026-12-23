@@ -52,6 +52,7 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number; tema?: "oscuro"
         lineHeight: 1.12,
         textAlign: "center",
         textShadow: tema === "oscuro" ? "0 4px 18px rgba(0,0,0,0.55)" : "none",
+        ...(tema === "papel" ? { background: "rgba(250,246,240,0.94)", borderRadius: 28, padding: "16px 28px", width: "fit-content", margin: "0 auto", boxShadow: "0 8px 20px rgba(40,30,20,0.18)" } : {}),
       }}
     >
       {grupo.map((p, i) => {
@@ -63,7 +64,7 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number; tema?: "oscuro"
               color: tema === "oscuro" ? (activa ? C.chispa : C.papel) : activa ? C.coral : C.tinta,
               scale: activa ? "1.08" : "1",
               display: "inline-block",
-              opacity: t >= p.ini ? 1 : 0.35,
+              opacity: t >= p.ini ? 1 : tema === "papel" ? 0.5 : 0.35,
             }}
           >
             {p.w}

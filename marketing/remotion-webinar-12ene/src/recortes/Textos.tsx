@@ -49,7 +49,7 @@ export const Kicker: React.FC<{ children: React.ReactNode; desde: number; hasta?
 );
 
 /** Línea de pluma que tacha o subraya, dibujada de izquierda a derecha. */
-export const Trazo: React.FC<{ x: number; y: number; ancho: number; desde: number; color?: string; grosor?: number; inclinacion?: number }> = ({
+export const Trazo: React.FC<{ x: number; y: number; ancho: number; desde: number; color?: string; grosor?: number; inclinacion?: number; hasta?: number }> = ({
   x,
   y,
   ancho,
@@ -57,6 +57,7 @@ export const Trazo: React.FC<{ x: number; y: number; ancho: number; desde: numbe
   color = C.coral,
   grosor = 14,
   inclinacion = -2,
+  hasta,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -65,7 +66,7 @@ export const Trazo: React.FC<{ x: number; y: number; ancho: number; desde: numbe
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.5, 0, 0.2, 1),
   });
-  if (p <= 0) return null;
+  if (p <= 0 || (hasta !== undefined && frame / fps >= hasta)) return null;
   return (
     <div
       style={{
