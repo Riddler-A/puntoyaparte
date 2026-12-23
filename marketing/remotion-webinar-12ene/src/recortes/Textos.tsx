@@ -21,7 +21,7 @@ export const Cartel: React.FC<{
               fontFamily: "Inter Tight",
               fontWeight: 700,
               fontSize: tam,
-              lineHeight: 1.04,
+              lineHeight: 1.14,
               textTransform: "uppercase",
               letterSpacing: -4,
               color: c,

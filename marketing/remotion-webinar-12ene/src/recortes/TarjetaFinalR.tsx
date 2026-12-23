@@ -31,7 +31,7 @@ export const TarjetaFinalR: React.FC<{ cta?: string; antes?: string }> = ({ cta 
             background: "#fff",
             padding: 10,
             boxSizing: "border-box",
-            filter: "drop-shadow(0 18px 18px rgba(40,30,20,0.3))",
+            boxShadow: "0 18px 18px rgba(40,30,20,0.3)",
           }}
         >
           <Img src={staticFile("img/patricia.png")} style={{ width: "100%", height: "100%", borderRadius: "50%" }} />

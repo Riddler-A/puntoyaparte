@@ -1,9 +1,7 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C } from "../marca";
 
-const CONTORNO =
-  "drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(4px 4px 0 #fff) drop-shadow(-4px -4px 0 #fff) drop-shadow(4px -4px 0 #fff) drop-shadow(-4px 4px 0 #fff) drop-shadow(0 16px 16px rgba(40,30,20,0.28))";
 
 /** Recorte pegado: círculo coral detrás y una pieza con borde blanco de sticker. */
 export const Pieza: React.FC<{
@@ -16,8 +14,8 @@ export const Pieza: React.FC<{
   circulo?: boolean;
   color?: string;
   flota?: number;
-  children: React.ReactNode;
-}> = ({ x, y, tam, desde, hasta, rot = 0, circulo = true, color = C.coral, flota = 1, children }) => {
+  sprite: string;
+}> = ({ x, y, tam, desde, hasta, rot = 0, circulo = true, color = C.coral, flota = 1, sprite }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -48,18 +46,10 @@ export const Pieza: React.FC<{
           }}
         />
       )}
-      <div
-        style={{
-          position: "absolute",
-          inset: tam * 0.1,
-          scale: String(pop2 * 1.02),
-          rotate: `${rot * pop2 + dr}deg`,
-          translate: `0px ${dy}px`,
-          filter: CONTORNO,
-        }}
-      >
-        {children}
-      </div>
+      <Img
+        src={staticFile(`img/sprites/${sprite}.png`)}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", scale: String(pop2 * 1.02), rotate: `${rot * pop2 + dr}deg`, translate: `0px ${dy}px` }}
+      />
     </div>
   );
 };

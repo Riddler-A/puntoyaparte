@@ -34,12 +34,12 @@ const Gancho: React.FC = () => (
     <FondoPapel />
     <Kicker desde={0.2} top={150} tam={52}>pagar a tiempo, capacitar, cuidar…</Kicker>
     <Cartel top={230} tam={150} desde={0.5} lineas={["¿De verdad", "te cuesta", { t: "margen?", c: C.coral }]} />
-    <Pieza x={250} y={880} tam={380} desde={1.6} rot={-6}><Factura /></Pieza>
-    <Pieza x={830} y={860} tam={380} desde={3.0} rot={5}><Libros /></Pieza>
-    <Pieza x={540} y={1130} tam={340} desde={4.4} rot={-3}><Taza /></Pieza>
-    <Etiq x={250} y={1060} desde={1.9}>pago puntual</Etiq>
-    <Etiq x={830} y={1040} desde={3.3}>capacitación</Etiq>
-    <Etiq x={540} y={1310} desde={4.7}>buen trato</Etiq>
+    <Pieza x={250} y={950} tam={380} desde={1.6} rot={-6} sprite="factura" />
+    <Pieza x={830} y={930} tam={380} desde={3.0} rot={5} sprite="libros" />
+    <Pieza x={540} y={1190} tam={340} desde={4.4} rot={-3} sprite="taza" />
+    <Etiq x={250} y={1130} desde={1.9}>pago puntual</Etiq>
+    <Etiq x={830} y={1110} desde={3.3}>capacitación</Etiq>
+    <Etiq x={540} y={1360} desde={4.7}>buen trato</Etiq>
   </AbsoluteFill>
 );
 
@@ -55,8 +55,8 @@ const Viernes: React.FC = () => {
       <FondoPapel />
         <Kicker desde={0.2} top={150} tam={54}>viernes, 7:00 p. m.</Kicker>
       <Cartel top={230} tam={130} desde={0.5} hasta={6.6} lineas={["la oficina", "vacía,", { t: "tú no.", c: C.coral }]} />
-      <Pieza x={260} y={960} tam={400} desde={1.2} hasta={6.8} rot={-5}><Reloj /></Pieza>
-      <Pieza x={820} y={970} tam={400} desde={1.8} hasta={6.8} rot={6}><Calculadora /></Pieza>
+      <Pieza x={260} y={960} tam={400} desde={1.2} hasta={6.8} rot={-5} sprite="reloj" />
+      <Pieza x={820} y={970} tam={400} desde={1.8} hasta={6.8} rot={6} sprite="calculadora" />
 
       {/* cuando suma lo social, el margen baja */}
       <div style={{ position: "absolute", left: 90, top: 470, width: 900, opacity: interpolate(t, [6.6, 7.1], [0, 1], E) * interpolate(t, [11.1, 11.4], [1, 0], E) }}>
@@ -71,7 +71,7 @@ const Viernes: React.FC = () => {
       <Cartel top={420} tam={110} desde={11.4} hasta={12.6} lineas={[{ t: "el número baja.", c: C.tinta }]} />
       <Trazo x={120} y={495} ancho={830} desde={11.8} hasta={12.6} />
       <Cartel top={420} tam={130} desde={12.8} lineas={["¿y si es", { t: "no hacerlo?", c: C.coral }]} />
-      <Pieza x={540} y={1050} tam={420} desde={13.4} rot={-4}><Bombilla luz={1} /></Pieza>
+      <Pieza x={540} y={1050} tam={420} desde={13.4} rot={-4} sprite="bombilla" />
     </AbsoluteFill>
   );
 };
@@ -86,15 +86,15 @@ const Datos: React.FC = () => {
       <FondoPapel />
         <Kicker desde={0.1} top={150} tam={54}>opiniones hay muchas</Kicker>
       <Cartel top={230} tam={150} desde={0.4} lineas={["¿dónde", { t: "están", c: C.coral }, "los datos?"]} />
-      <div style={{ position: "absolute", left: 220, top: 720, width: 640 }}>
+      <div style={{ position: "absolute", left: 220, top: 790, width: 640 }}>
         <Grafica crece={crece} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1260, textAlign: "center", opacity: interpolate(t, [3.6, 4.1], [0, 1], E) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1345, textAlign: "center", opacity: interpolate(t, [3.6, 4.1], [0, 1], E) }}>
         <span style={{ fontFamily: "Inter Tight", fontWeight: 700, fontSize: 52, color: C.tinta, background: C.chispa, padding: "6px 24px", borderRadius: 8 }}>
           incluido 2020, año de crisis
         </span>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1360, textAlign: "center", opacity: interpolate(t, [5.0, 5.5], [0, 1], E) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1430, textAlign: "center", opacity: interpolate(t, [5.0, 5.5], [0, 1], E) }}>
         <span style={{ fontFamily: "Fraunces", fontStyle: "italic", fontSize: 44, color: "#3A3636" }}>ejemplo ilustrativo</span>
       </div>
     </AbsoluteFill>

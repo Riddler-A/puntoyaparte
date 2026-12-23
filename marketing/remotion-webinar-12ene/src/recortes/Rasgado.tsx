@@ -24,13 +24,13 @@ export const Rasgado: React.FC<{ dur?: number; children: React.ReactNode }> = ({
     .reverse()
     .map(([x, y]) => `${(x + 20 + ruido(y + 40) * 0.5).toFixed(1)}px ${y}px`)
     .join(", ")})`;
+  const sombra = `polygon(${borde.map(([x, y]) => `${(x - 26).toFixed(1)}px ${y}px`).join(", ")}, ${[...borde].reverse().map(([x, y]) => `${(x - 2).toFixed(1)}px ${y}px`).join(", ")})`;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ clipPath: clip }}>{children}</AbsoluteFill>
       {/* borde blanco del papel rasgado y su sombra */}
-      <AbsoluteFill style={{ filter: "drop-shadow(-10px 0 14px rgba(40,30,20,0.35))" }}>
-        <AbsoluteFill style={{ clipPath: tira, background: "#FBF8F1" }} />
-      </AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: sombra, background: "rgba(40,30,20,0.22)" }} />
+      <AbsoluteFill style={{ clipPath: tira, background: "#FBF8F1" }} />
     </AbsoluteFill>
   );
 };
