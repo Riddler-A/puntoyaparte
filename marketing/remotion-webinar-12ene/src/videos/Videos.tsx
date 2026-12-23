@@ -293,7 +293,7 @@ const V6C: React.FC = () => (
   <AbsoluteFill>
     <FondoPapel />
     <Banner />
-    <Cartel top={410} tam={T} desde={0.4} lineas={["consciente", { t: "contra tradicional.", c: C.coral }]} />
+    <Cartel top={410} tam={T} desde={0.4} lineas={["¿consciente", { t: "o tradicional?", c: C.coral }]} />
     <Pieza x={290} y={890} tam={360} desde={1.4} rot={-4} sprite="edificioA" />
     <Pieza x={790} y={890} tam={360} desde={2.2} rot={4} sprite="edificioB" />
     <Etiq x={290} y={1040} desde={1.8}>consciente</Etiq>
