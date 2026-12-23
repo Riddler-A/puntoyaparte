@@ -21,7 +21,7 @@ export function palabrasConTiempo(lineas: Linea[]) {
 }
 
 /** Subtítulos de voz en off, palabra por palabra (estilo redes). */
-export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number }> = ({ lineas, y = 1290 }) => {
+export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number; tema?: "oscuro" | "papel" }> = ({ lineas, y = 1290, tema = "oscuro" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -51,7 +51,7 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number }> = ({ lineas, 
         fontSize: 72,
         lineHeight: 1.12,
         textAlign: "center",
-        textShadow: "0 4px 18px rgba(0,0,0,0.55)",
+        textShadow: tema === "oscuro" ? "0 4px 18px rgba(0,0,0,0.55)" : "none",
       }}
     >
       {grupo.map((p, i) => {
@@ -60,7 +60,7 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number }> = ({ lineas, 
           <span
             key={i}
             style={{
-              color: activa ? C.chispa : C.papel,
+              color: tema === "oscuro" ? (activa ? C.chispa : C.papel) : activa ? C.coral : C.tinta,
               scale: activa ? "1.08" : "1",
               display: "inline-block",
               opacity: t >= p.ini ? 1 : 0.35,
