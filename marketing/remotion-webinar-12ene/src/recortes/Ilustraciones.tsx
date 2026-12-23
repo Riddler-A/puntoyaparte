@@ -170,7 +170,7 @@ export const TableroMargen: React.FC<{ nivel: number }> = ({ nivel }) => {
   );
 };
 
-export const Grafica: React.FC<{ crece: number[] }> = ({ crece }) => (
+export const Grafica: React.FC<{ crece: number[]; titulo?: string }> = ({ crece, titulo = "cinco años de datos" }) => (
   <Svg vb="0 0 520 440">
     <rect x="10" y="10" width="500" height="420" rx="22" fill="#FBF9F4" stroke="#C9C4B8" strokeWidth="4" />
     <path d="M50 350 H470" stroke="#9A958A" strokeWidth="5" strokeLinecap="round" />
@@ -189,7 +189,7 @@ export const Grafica: React.FC<{ crece: number[] }> = ({ crece }) => (
       );
     })}
     <text x="50" y="60" fontFamily="Fraunces" fontStyle="italic" fontSize="30" fill="#6A655C">
-      cinco años de datos
+      {titulo}
     </text>
   </Svg>
 );

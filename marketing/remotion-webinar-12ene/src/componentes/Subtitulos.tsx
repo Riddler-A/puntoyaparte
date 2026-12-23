@@ -33,8 +33,8 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number; tema?: "oscuro"
   const delLinea = palabras.filter((p) => p.linea === actual.linea);
   // grupos de hasta 4 palabras
   const idx = delLinea.indexOf(actual);
-  const gi = Math.floor(idx / 4);
-  const grupo = delLinea.slice(gi * 4, gi * 4 + 4);
+  const gi = Math.floor(idx / 3);
+  const grupo = delLinea.slice(gi * 3, gi * 3 + 3);
   return (
     <div
       style={{
@@ -44,11 +44,11 @@ export const Subtitulos: React.FC<{ lineas: Linea[]; y?: number; tema?: "oscuro"
         top: y,
         display: "flex",
         justifyContent: "center",
-        flexWrap: "wrap",
+        flexWrap: tema === "papel" ? "nowrap" : "wrap",
         gap: "0 18px",
         fontFamily: "Inter Tight",
         fontWeight: 700,
-        fontSize: 72,
+        fontSize: tema === "papel" ? 62 : 72,
         lineHeight: 1.12,
         textAlign: "center",
         textShadow: tema === "oscuro" ? "0 4px 18px rgba(0,0,0,0.55)" : "none",
